@@ -1,3 +1,5 @@
+CREATE DATABASE IF NOT EXISTS parqhub_db;
+USE parqhub_db;
 -- Admin Table
 CREATE TABLE Admins (
                         admin_id INT PRIMARY KEY AUTO_INCREMENT,

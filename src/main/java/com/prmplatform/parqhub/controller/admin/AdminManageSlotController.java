@@ -26,12 +26,6 @@ public class AdminManageSlotController {
     @Autowired
     private NotificationRepository notificationRepository;
 
-    @Autowired
-    private UserRepository userRepository;
-    
-    @Autowired
-    private VehicleRepository vehicleRepository;
-
     @GetMapping("/manage-parking-slot")
     public String manageParkingSlot(@RequestParam Long slotId, HttpSession session, Model model) {
         try {
@@ -151,7 +145,7 @@ public class AdminManageSlotController {
                 return ResponseEntity.badRequest().body("Invalid slot ID");
             }
 
-            ParkingSlot slot = slotOpt.get();
+            slotOpt.get();
             
             // Get the active booking for this slot
             List<Booking> bookings = bookingRepository.findByParkingSlotId(slotId);
